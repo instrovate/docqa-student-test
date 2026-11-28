@@ -1,0 +1,8 @@
+
+Ask a question (blank to stop): You have 30 days from the delivery date to return an item. Sources: returns_policy_v3.pdf p.1
+Passages used: [('returns_policy_v3.pdf', 1)]
+
+Ask a question (blank to stop): I could not find this in the documents.
+Passages used: []
+
+Ask a question (blank to stop): 

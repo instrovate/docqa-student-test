@@ -12,8 +12,9 @@ def rules() -> str:
 
 def build_prompt(question: str, passages: list[dict]) -> list[dict]:
     """Messages for the LLM: your rules, the numbered passages, then the question."""
-    # TODO M4: system message = your rules; user message = numbered passages with doc and page, then the question
-    raise NotImplementedError("Your turn: see the TODO above")
+    blocks = [f"[{i}] {p['doc']} p.{p['page']}\n{p['text']}" for i, p in enumerate(passages, 1)]
+    user = "Passages:\n\n" + "\n\n".join(blocks) + f"\n\nQuestion: {question}"
+    return [{"role": "system", "content": rules()}, {"role": "user", "content": user}]
 
 
 def cited_sources(text: str, passages: list[dict]) -> list[dict]:
@@ -32,5 +33,7 @@ def cited_sources(text: str, passages: list[dict]) -> list[dict]:
 
 def answer(question: str, index, chat, k: int = 4) -> dict:
     """Return {"answer": text, "sources": [{"doc", "page"}], "passages": [...]}."""
-    # TODO M4: search, build the prompt, call chat(), and return the sources you actually gave the AI
-    raise NotImplementedError("Your turn: see the TODO above")
+    passages = index.search(question, k=k)
+    text = chat(build_prompt(question, passages))
+    sources = [] if NOT_FOUND in text else cited_sources(text, passages)
+    return {"answer": text, "sources": sources, "passages": passages}
