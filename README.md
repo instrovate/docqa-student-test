@@ -27,3 +27,11 @@ Your work is saved in your own repository. Link it when you submit a milestone, 
 ## Credit
 
 Documents and project design: Instrovate Technologies, cvfine.com. When you publish what you build, please keep the line "Built on the Gift and Bliss Supplies project by Instrovate Technologies (cvfine.com)".
+
+## Run the chat page
+
+1. Terminal 1: cd starter && uvicorn api.main:app --port 8000
+2. Terminal 2: cd starter/web && npm install && npm run dev
+3. Open the port 5173 pop-up and ask a question. Answers show their document and page as chips.
+
+Built on the Gift and Bliss Supplies project by Instrovate Technologies (cvfine.com)

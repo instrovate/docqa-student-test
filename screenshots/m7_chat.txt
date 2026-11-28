@@ -1,0 +1,5 @@
+Chat page served:
+1
+Question sent through the page proxy (/ask):
+{"answer":"The minimum order quantity is 2,000 units per SKU group per order. Sources: supplier_agreement_rosewood.pdf p.1","sources":[{"doc":"supplier_agreement_rosewood.pdf","page":1}]}
+{"answer":"I could not find this in the documents.","sources":[]}
