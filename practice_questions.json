@@ -1,0 +1,77 @@
+{
+ "note": "Practice questions with the document and page where each answer lives. Use them to measure your search in Milestone 3.",
+ "questions": [
+  {
+   "id": "p01",
+   "question": "How many days of annual leave are given each year to confirmed staff?",
+   "source": "staff_handbook.pdf",
+   "page": 1
+  },
+  {
+   "id": "p02",
+   "question": "What is the early payment discount offered by the supplier?",
+   "source": "supplier_agreement_rosewood.pdf",
+   "page": 2
+  },
+  {
+   "id": "p03",
+   "question": "How much does gift wrapping cost per item?",
+   "source": "shipping_guidelines.pdf",
+   "page": 1
+  },
+  {
+   "id": "p04",
+   "question": "What is the price of the Fairy Lights?",
+   "source": "product_catalogue_2025.pdf",
+   "page": 1
+  },
+  {
+   "id": "p05",
+   "question": "What was the return rate in Q2 FY2026?",
+   "source": "business_review_q2_fy26.pdf",
+   "page": 1
+  },
+  {
+   "id": "p06",
+   "question": "Until what date is stock for Diwali being built up?",
+   "source": "business_review_q2_fy26.pdf",
+   "page": 2
+  },
+  {
+   "id": "p07",
+   "question": "How long is a gift card valid?",
+   "source": "loyalty_and_giftcards.pdf",
+   "page": 2
+  },
+  {
+   "id": "p08",
+   "question": "What happens to orders placed after 2 pm?",
+   "source": "shipping_guidelines.pdf",
+   "page": 1
+  },
+  {
+   "id": "p09",
+   "question": "What is the defect rate above which goods can be rejected?",
+   "source": "supplier_agreement_rosewood.pdf",
+   "page": 2
+  },
+  {
+   "id": "p10",
+   "question": "How many days is the probation period?",
+   "source": "staff_handbook.pdf",
+   "page": 1
+  },
+  {
+   "id": "p11",
+   "question": "What charge applies for replacement uniform sets?",
+   "source": "staff_handbook.pdf",
+   "page": 1
+  },
+  {
+   "id": "p12",
+   "question": "How many Bliss Points are needed to use points at all?",
+   "source": "loyalty_and_giftcards.pdf",
+   "page": 1
+  }
+ ]
+}

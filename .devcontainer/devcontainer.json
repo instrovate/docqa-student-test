@@ -1,0 +1,9 @@
+{
+  "name": "Gift and Bliss Supplies: Ask the Documents",
+  "image": "mcr.microsoft.com/devcontainers/python:3.11",
+  "features": { "ghcr.io/devcontainers/features/node:1": { "version": "20" } },
+  "forwardPorts": [8000, 5173],
+  "portsAttributes": { "8000": { "label": "API" }, "5173": { "label": "Web app" } },
+  "postCreateCommand": "sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr poppler-utils; pip install -q -r requirements.txt && cp -n .env.example .env; (cd starter/web && npm install --silent)",
+  "customizations": { "vscode": { "extensions": ["ms-python.python"] } }
+}

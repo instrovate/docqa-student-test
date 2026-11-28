@@ -1,0 +1,10 @@
+pypdf
+scikit-learn
+numpy
+fastembed
+fastapi
+uvicorn
+requests
+python-dotenv
+pytesseract
+Pillow
