@@ -5,26 +5,43 @@ import numpy as np
 HERE = os.path.dirname(__file__)
 
 
+def _top(chunks, scores, k, include_superseded):
+    out = []
+    for i in np.argsort(-scores):
+        c = chunks[i]
+        if c.get("status") == "superseded" and not include_superseded:
+            continue
+        out.append({**c, "score": float(scores[i])})
+        if len(out) == k: break
+    return out
+
+
 class KeywordIndex:
     """TF-IDF keyword search. Fast, free, and good when the question uses the same words as the document."""
     def __init__(self, chunks):
-        # TODO M3: fit a TfidfVectorizer on the chunk texts
-        raise NotImplementedError("Your turn: see the TODO above")
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        self.chunks = chunks
+        self.vec = TfidfVectorizer(stop_words="english", ngram_range=(1, 2))
+        self.m = self.vec.fit_transform([c["text"] for c in chunks])
 
     def search(self, question: str, k: int = 4, include_superseded: bool = False):
-        # TODO M3: score every chunk against the question, return the best k; skip superseded chunks unless asked
-        raise NotImplementedError("Your turn: see the TODO above")
+        scores = (self.m @ self.vec.transform([question]).T).toarray().ravel()
+        return _top(self.chunks, scores, k, include_superseded)
 
 
 class MeaningIndex:
     """Embedding search. Finds passages with the same meaning even when the words differ ('sacked' vs 'terminated')."""
     def __init__(self, chunks, model="BAAI/bge-small-en-v1.5"):
-        # TODO M3: embed every chunk with fastembed's TextEmbedding and keep the vectors as a numpy array
-        raise NotImplementedError("Your turn: see the TODO above")
+        from fastembed import TextEmbedding
+        self.chunks = chunks
+        self.model = TextEmbedding(model)
+        v = np.array(list(self.model.embed([c["text"] for c in chunks])))
+        self.v = v / np.linalg.norm(v, axis=1, keepdims=True)
 
     def search(self, question: str, k: int = 4, include_superseded: bool = False):
-        # TODO M3: embed the question, take cosine similarity against every chunk, return the best k
-        raise NotImplementedError("Your turn: see the TODO above")
+        q = np.array(list(self.model.embed([question])))[0]
+        q = q / np.linalg.norm(q)
+        return _top(self.chunks, self.v @ q, k, include_superseded)
 
 
 def hit_rate(index, k: int = 4) -> float:
