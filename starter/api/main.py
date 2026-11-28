@@ -3,7 +3,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from dotenv import load_dotenv
 load_dotenv(os.path.join(os.path.dirname(__file__), "..", "..", ".env"))
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from llm import chat
@@ -33,5 +33,13 @@ def health():
 
 @app.post("/ask")
 def ask(body: Ask):
-    # TODO M6: reject empty or very long questions, and return a friendly error if the AI call fails
-    raise NotImplementedError("Your turn: see the TODO above")
+    q = body.question.strip()
+    if not q:
+        raise HTTPException(status_code=400, detail="Please type a question.")
+    if len(q) > 500:
+        raise HTTPException(status_code=400, detail="That question is too long. Please keep it under 500 characters.")
+    try:
+        r = answer(q, index, chat)
+    except Exception:
+        raise HTTPException(status_code=503, detail="The assistant is not reachable right now. Please try again in a minute.")
+    return {"answer": r["answer"], "sources": r["sources"]}

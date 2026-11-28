@@ -1,0 +1,4 @@
+{"ok":true,"chunks":24,"search":"MeaningIndex"}
+{"answer":"You have 30 days from the delivery date to return an eligible item. Sources: returns_policy_v3.pdf p.1【2】","sources":[{"doc":"returns_policy_v3.pdf","page":1}]}
+{"detail":"Please type a question."}
+{"detail":"That question is too long. Please keep it under 500 characters."}
