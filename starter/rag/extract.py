@@ -7,8 +7,9 @@ DOCS = os.path.join(os.path.dirname(__file__), "..", "..", "docs")
 
 def extract_pages(path: str) -> list[dict]:
     """Return one dict per page: {"doc": file name, "page": 1-based page number, "text": the text on that page}."""
-    # TODO M1: open the PDF with PdfReader and loop over reader.pages; use page.extract_text()
-    raise NotImplementedError("Your turn: see the TODO above")
+    reader = PdfReader(path)
+    name = os.path.basename(path)
+    return [{"doc": name, "page": i + 1, "text": (pg.extract_text() or "")} for i, pg in enumerate(reader.pages)]
 
 
 def load_all() -> list[dict]:
